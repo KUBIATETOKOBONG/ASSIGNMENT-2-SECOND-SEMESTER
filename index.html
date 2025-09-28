@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BEJAMAS - Photography Store</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Ensure pagination sits bottom-center */
+    .product-section { display: flex; flex-direction: column; }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin: 32px auto 0;
+    }
+    .page-btn {
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .page-btn.active { border-color: #111; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1 class="logo"><img src="bejamas.jpg" alt="BEJAMAS Logo"></h1>
+      <button class="cart-btn" id="cartBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-indicator" id="cartIndicator">1</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <main class="main-content">
+      <!-- Featured Product Section -->
+      <section class="featured-section">
+        <div class="featured-header">
+          <h2>Samurai King Resting</h2>
+          <button class="add-to-cart-btn featured-add-btn-header" onclick="addToCart()">ADD TO CART</button>
+        </div>
+
+        <div class="featured-content">
+          <div class="featured-image">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2044-jTAJ3LVHS4TU7ID5fYETcCoFs2WIPY.png" alt="Samurai King Resting - Photo of the day">
+          </div>
+
+          <div class="featured-details">
+            <div class="featured-details-content">
+              <div class="about-section">
+                <h3>About the Samurai King Resting</h3>
+                <span class="category-tag">Pets</span>
+                <p>So how did the classical Latin become so incoherent? According to McClintock, a 15th century typesetter likely scrambled part of Cicero's De Finibus in order to provide placeholder text to mockup various fonts for a type specimen book.</p>
+                <p>So how did the classical Latin become so incoherent? According to McClintock, a 15th century typesetter likely scrambled part of Cicero's De Finibus in order to provide placeholder text to mockup various fonts for a type specimen book.So how did the classical Latin become so incoherent? According to McClintock.</p>
+              </div>
+
+              <div class="people-also-buy">
+                <h4>People also buy</h4>
+                <div class="related-thumbnails">
+                  <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rectangle%2010-A4CkE6OdI49lnC2gRrCHZLIeYDvkmg.png" alt="Related 1">
+                  <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rectangle%2010.1-7VMAeubS4G1Aw7pHLxpSEAnPZoBaxV.png" alt="Related 2">
+                  <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rectangle%2010.2-x1Ofri2F5JJ4j6quxlqA0ARTTg499r.png" alt="Related 3">
+                </div>
+
+                <div class="details-section">
+                  <h4>Details</h4>
+                  <p>Size: 1020 x 1020 pixel</p>
+                  <p>Size: 15 mb</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Grid Section -->
+      <section class="product-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h2>Photography</h2>
+            <span class="subtitle">/ Premium Photos</span>
+          </div>
+          <div class="section-controls">
+            <span class="sort-control">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M8 3L11 6H5L8 3Z"/>
+                <path d="M8 13L5 10H11L8 13Z"/>
+              </svg>
+              Sort By
+            </span>
+            <span class="sort-control">
+              Price
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="content-with-sidebar">
+          <!-- Left Sidebar -->
+          <aside class="sidebar">
+            <div class="sidebar-section">
+              <h3>Category</h3>
+              <div class="filter-group">
+                <label><input type="checkbox"> People</label>
+                <label><input type="checkbox"> Premium</label>
+                <label><input type="checkbox" checked> Pets</label>
+                <label><input type="checkbox" checked> Food</label>
+                <label><input type="checkbox" checked> Landmarks</label>
+                <label><input type="checkbox"> Cities</label>
+                <label><input type="checkbox"> Nature</label>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>Price range</h3>
+              <div class="filter-group">
+                <label><input type="checkbox"> Lower than $20</label>
+                <label><input type="checkbox"> $20 - $100</label>
+                <label><input type="checkbox"> $100 - $200</label>
+                <label><input type="checkbox"> More than $200</label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Product Grid -->
+          <div class="product-grid">
+            <div class="product-card">
+              <div class="product-image-container">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028-361OtFPgszl0ZkFb5PBWQxO1jcUj9B.png" alt="Red Bench">
+                <button class="add-to-cart-btn attached">ADD TO CART</button>
+              </div>
+              <div class="product-info">
+                <span class="product-category">People</span>
+                <h3>Red Bench</h3>
+                <p class="price">$3.89</p>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-container">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rectangle%2010.2-x1Ofri2F5JJ4j6quxlqA0ARTTg499r.png" alt="Egg Balloon">
+                <button class="add-to-cart-btn attached">ADD TO CART</button>
+              </div>
+              <div class="product-info">
+                <span class="product-category">Food</span>
+                <h3>Egg Balloon</h3>
+                <p class="price">$93.89</p>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-container">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rectangle%2010.2-x1Ofri2F5JJ4j6quxlqA0ARTTg499r.png" alt="Egg Balloon">
+                <button class="add-to-cart-btn attached">ADD TO CART</button>
+              </div>
+              <div class="product-info">
+                <span class="product-category">Food</span>
+                <h3>Egg Balloon</h3>
+                <p class="price">$93.89</p>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-container">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028%20%282%29-y7MoyfX8HAqKFEkx7PYUpgqPBKfjpZ.png" alt="Man">
+                <button class="add-to-cart-btn attached">ADD TO CART</button>
+              </div>
+              <div class="product-info">
+                <span class="product-category">People</span>
+                <h3>Man</h3>
+                <p class="price">$100.00</p>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-container">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028%20%281%29-Dq5FS0iBU0sNIuSIRGucpP8P2eNOH5.png" alt="Architecture">
+                <button class="add-to-cart-btn attached">ADD TO CART</button>
+              </div>
+              <div class="product-info">
+                <span class="product-category">Landmarks</span>
+                <h3>Architecture</h3>
+                <p class="price">$101.00</p>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-container">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028%20%281%29-Dq5FS0iBU0sNIuSIRGucpP8P2eNOH5.png" alt="Architecture">
+                <button class="add-to-cart-btn attached">ADD TO CART</button>
+              </div>
+              <div class="product-info">
+                <span class="product-category">Landmarks</span>
+                <h3>Architecture</h3>
+                <p class="price">$101.00</p>
+              </div>
+            </div>
+          </div><!-- /product-grid -->
+        </div><!-- /content-with-sidebar (CLOSED HERE) -->
+
+        <!-- Pagination (now outside the sidebar/grid and centered) -->
+        <nav class="pagination" aria-label="Pagination">
+          <button class="page-btn" type="button">‹</button>
+          <button class="page-btn" type="button">1</button>
+          <button class="page-btn" type="button">2</button>
+          <button class="page-btn active" type="button">3</button>
+          <button class="page-btn" type="button">4</button>
+          <button class="page-btn" type="button">›</button>
+        </nav>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Simplified Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-header">
+        <h3>Samurai King Resting</h3>
+        <div class="modal-product">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/assignment.png-FRtvbgKNymzgU34GnsvErgJBe5rg45.jpeg" alt="Samurai King Resting">
+        </div>
+        <div class="modal-price">$10000.00</div>
+        <button class="clear-btn" onclick="closeModal()">CLEAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Sidebar (Right) -->
+  <div class="filter-sidebar" id="filterSidebar">
+    <div class="filter-header">
+      <h3>Filter</h3>
+      <button class="filter-close" onclick="closeFilter()">×</button>
+    </div>
+    <div class="filter-content">
+      <div class="filter-section">
+        <h4>Category</h4>
+        <label><input type="checkbox"> People</label>
+        <label><input type="checkbox"> Premium</label>
+        <label><input type="checkbox"> Pets</label>
+        <label><input type="checkbox"> Food</label>
+        <label><input type="checkbox"> Landmarks</label>
+        <label><input type="checkbox"> Cities</label>
+        <label><input type="checkbox"> Nature</label>
+      </div>
+      <div class="filter-section">
+        <h4>Price range</h4>
+        <div class="price-inputs">
+          <input type="number" placeholder="$20" class="price-input">
+          <span>to</span>
+          <input type="number" placeholder="$100" class="price-input">
+        </div>
+      </div>
+      <div class="filter-section">
+        <h4>People also buy</h4>
+        <div class="filter-products">
+          <div class="filter-product">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028-361OtFPgszl0ZkFb5PBWQxO1jcUj9B.png" alt="Red Bench">
+            <div class="filter-product-info">
+              <h5>Red Bench</h5>
+              <p>$3.89</p>
+              <button class="add-to-cart-btn small">ADD TO CART</button>
+            </div>
+          </div>
+          <div class="filter-product">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rectangle%2010.2-x1Ofri2F5JJ4j6quxlqA0ARTTg499r.png" alt="Egg Balloon">
+            <div class="filter-product-info">
+              <h5>Egg Balloon</h5>
+              <p>$93.89</p>
+              <button class="add-to-cart-btn small">ADD TO CART</button>
+            </div>
+          </div>
+          <div class="filter-product">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028%20%282%29-y7MoyfX8HAqKFEkx7PYUpgqPBKfjpZ.png" alt="Man">
+            <div class="filter-product-info">
+              <h5>Man</h5>
+              <p>$100.00</p>
+              <button class="add-to-cart-btn small">ADD TO CART</button>
+            </div>
+          </div>
+          <div class="filter-product">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2028%20%281%29-Dq5FS0iBU0sNIuSIRGucpP8P2eNOH5.png" alt="Architecture">
+            <div class="filter-product-info">
+              <h5>Architecture</h5>
+              <p>$101.00</p>
+              <button class="add-to-cart-btn small">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-pagination">
+          <button>‹</button>
+          <span>2</span>
+          <button>3</button>
+          <button>›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Dialog -->
+  <div class="cart-dialog" id="cartDialog">
+    <div class="cart-dialog-content">
+      <div class="cart-item">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Group%2044-jTAJ3LVHS4TU7ID5fYETcCoFs2WIPY.png" alt="Samurai King Resting">
+        <div class="cart-item-info">
+          <h4>Samurai King Resting</h4>
+          <p>$10000.00</p>
+        </div>
+      </div>
+      <button class="clear-btn" onclick="clearCart()">CLEAR</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
